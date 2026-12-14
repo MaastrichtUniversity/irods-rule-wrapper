@@ -190,7 +190,7 @@ class IRODSSessionPool:
             except Exception:
                 # Only the read-only preflight failed. Application operations
                 # have not begun, so one fresh authenticated session is safe.
-                pass
+                logger.debug("Could not reuse a pooled iRODS session")
         with self._lock:
             if self._closed:
                 raise RuntimeError("The iRODS session pool is closed")
